@@ -1,11 +1,738 @@
-hello world
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>我的標題</title>
-    </head>
-    <body>
-        <h1>我的網站</h1>
-    </body>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>月光占卜室 2.0</title>
+
+<style>
+:root {
+  --bg: #fbf8f5;
+  --white: #fffefd;
+  --purple: #806596;
+  --light: #f0eaf5;
+  --pink: #f7e9ed;
+  --gold: #c5a66f;
+  --text: #51445e;
+  --muted: #91869a;
+  --border: #e9e0e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Microsoft JhengHei", sans-serif;
+  line-height: 1.8;
+}
+
+header {
+  background: #fffefd;
+  border-bottom: 1px solid var(--border);
+  padding: 15px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 23px;
+  color: var(--purple);
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--purple);
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  background: linear-gradient(135deg,#f1eaf5,#fff6f5);
+}
+
+.hero h1 {
+  font-size: 43px;
+  font-weight: 400;
+  color: var(--purple);
+}
+
+.hero p {
+  color: var(--muted);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 25px;
+  background: var(--purple);
+  color: white;
+  transition: .2s;
+}
+
+button:hover {
+  opacity: .85;
+  transform: translateY(-2px);
+}
+
+section {
+  max-width: 1050px;
+  margin: auto;
+  padding: 55px 20px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  font-weight: 400;
+  color: var(--purple);
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+}
+
+.card h3 {
+  font-weight: 500;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+}
+
+.tarot-area {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.tarot {
+  width: 105px;
+  height: 160px;
+  border-radius: 12px;
+  background: linear-gradient(145deg,#9279a7,#624d79);
+  border: 2px solid #d7c2df;
+  color: #fff0ce;
+  font-size: 28px;
+}
+
+.tarot.revealed {
+  background: #f3eaf5;
+  color: var(--purple);
+  font-size: 16px;
+}
+
+.result {
+  display: none;
+  background: #faf5fb;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 650px;
+}
+
+.result.show {
+  display: block;
+}
+
+.result h3 {
+  color: var(--purple);
+}
+
+.result p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.zodiac-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.zodiac {
+  background: white;
+  color: var(--purple);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+}
+
+.zodiac:hover {
+  background: var(--light);
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 8px 0;
+  background: white;
+  color: var(--text);
+  font: inherit;
+}
+
+textarea {
+  min-height: 100px;
+}
+
+.journal-entry {
+  background: #faf5fb;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 12px 0;
+  text-align: left;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zodiac-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">☾ 月光占卜室</div>
+  <nav>
+    <a href="#daily">每日運勢</a>
+    <a href="#tarot">塔羅占卜</a>
+    <a href="#love">愛情測驗</a>
+    <a href="#yesno">是非占卜</a>
+    <a href="#zodiac">星座</a>
+    <a href="#journal">占卜日記</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>讓心裡的問題，<br>慢慢找到方向。</h1>
+  <p>透過塔羅與星座的小小提醒，聽聽內心真正的聲音。</p>
+  <button onclick="location.href='#tarot'">開始占卜 ✦</button>
+</div>
+
+<section>
+  <div class="section-title">
+    <h2>✧ 今天想占卜什麼？</h2>
+    <p>給自己一點溫柔的指引</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>♡ 感情與關係</h3>
+      <p>看看曖昧、愛情與心意。</p>
+    </div>
+    <div class="card">
+      <h3>☼ 工作與生活</h3>
+      <p>尋找下一步的方向。</p>
+    </div>
+    <div class="card">
+      <h3>☾ 內在與心情</h3>
+      <p>聽聽自己真正的聲音。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 每日運勢 -->
+<section id="daily">
+  <div class="section-title">
+    <h2>✧ 每日幸運指引</h2>
+    <p>每天一份小小的提醒</p>
+  </div>
+
+  <div class="panel">
+    <h3 id="todayDate"></h3>
+    <p>今日幸運色：<strong id="luckyColor"></strong></p>
+    <p>今日幸運數字：<strong id="luckyNumber"></strong></p>
+    <p>今日幸運物：<strong id="luckyItem"></strong></p>
+    <div class="result show">
+      <p id="dailyMessage"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 塔羅占卜 -->
+<section id="tarot">
+  <div class="section-title">
+    <h2>✧ 塔羅三張牌</h2>
+    <p>默念心中的問題，選擇三張牌</p>
+  </div>
+
+  <div class="panel">
+    <div class="tarot-area">
+      <button class="tarot" onclick="drawCard(0)">✧</button>
+      <button class="tarot" onclick="drawCard(1)">☾</button>
+      <button class="tarot" onclick="drawCard(2)">✦</button>
+    </div>
+
+    <div id="tarotResult" class="result"></div>
+
+    <button onclick="resetCards()">重新抽牌</button>
+    <button onclick="saveCards()">收藏占卜</button>
+  </div>
+</section>
+
+<!-- 愛情測驗 -->
+<section id="love">
+  <div class="section-title">
+    <h2>♡ 戀愛默契測驗</h2>
+    <p>看看你們的相處模式</p>
+  </div>
+
+  <div class="panel">
+    <h3 id="question">你們平常的聊天頻率？</h3>
+    <div id="answers"></div>
+    <p id="progress">第 1 題，共 3 題</p>
+    <button id="next" onclick="nextQuestion()" disabled>下一題</button>
+    <div id="loveResult" class="result"></div>
+    <button id="restart" onclick="restartQuiz()" style="display:none">再測一次</button>
+  </div>
+</section>
+
+<!-- 是非占卜 -->
+<section id="yesno">
+  <div class="section-title">
+    <h2>☾ 月亮是非占卜</h2>
+    <p>想好一個問題，讓月亮給你一點提醒。</p>
+  </div>
+
+  <div class="panel">
+    <div style="font-size:55px">🌙</div>
+    <button onclick="yesNo()">揭曉答案</button>
+    <div id="yesNoResult" class="result"></div>
+  </div>
+</section>
+
+<!-- 星座 -->
+<section id="zodiac">
+  <div class="section-title">
+    <h2>✧ 十二星座指引</h2>
+    <p>選擇你的星座</p>
+  </div>
+
+  <div class="zodiac-grid" id="zodiacGrid"></div>
+  <div id="zodiacResult" class="result"></div>
+</section>
+
+<!-- 占卜日記 -->
+<section id="journal">
+  <div class="section-title">
+    <h2>♡ 我的占卜日記</h2>
+    <p>記錄每一次的心情</p>
+  </div>
+
+  <div class="panel">
+    <input id="journalTitle" placeholder="日記標題">
+    <select id="journalMood">
+      <option>平靜</option>
+      <option>開心</option>
+      <option>期待</option>
+      <option>迷惘</option>
+      <option>難過</option>
+    </select>
+    <textarea id="journalText" placeholder="寫下今天的心情..."></textarea>
+    <button onclick="addJournal()">儲存日記</button>
+    <div id="journalList"></div>
+  </div>
+</section>
+
+<footer>
+  ☾ 願星光，帶給你更多溫柔與力量 ♡<br>
+  占卜內容僅供娛樂及自我探索參考。
+</footer>
+
+<script>
+// 每日運勢
+const colors = ["薰衣草紫","櫻花粉","奶油黃","霧霾藍","珍珠白"];
+const items = ["小花束","香氛蠟燭","筆記本","幸運飾品","一杯熱茶"];
+const messages = [
+  "不用急著完成所有事情，慢慢來也很好。",
+  "今天適合勇敢表達自己的想法。",
+  "記得肯定自己，你已經很努力了。",
+  "給自己一點時間，好好整理心情。",
+  "生活裡的小驚喜值得期待。"
+];
+
+const today = new Date();
+const seed = today.getFullYear() + today.getMonth() + today.getDate();
+
+function randomIndex(arr, offset=0) {
+  return (seed + offset) % arr.length;
+}
+
+document.getElementById("todayDate").textContent =
+  today.toLocaleDateString("zh-TW");
+
+document.getElementById("luckyColor").textContent =
+  colors[randomIndex(colors)];
+
+document.getElementById("luckyNumber").textContent =
+  randomIndex([1,2,3,4,5,6,7,8,9],3)+1;
+
+document.getElementById("luckyItem").textContent =
+  items[randomIndex(items,2)];
+
+document.getElementById("dailyMessage").textContent =
+  messages[randomIndex(messages,4)];
+
+// 塔羅牌
+const deck = [
+ ["愚者","新的開始正在靠近，帶著好奇心勇敢前進。"],
+ ["女祭司","相信自己的直覺，答案也許早就在心裡。"],
+ ["女皇","好好照顧自己，讓生活充滿溫柔。"],
+ ["力量","保持耐心，溫柔也是一種力量。"],
+ ["戀人","誠實面對自己的感受與選擇。"],
+ ["隱者","給自己一點獨處的時間。"],
+ ["星星","保留希望，你正在慢慢接近目標。"],
+ ["太陽","適合分享快樂，迎接新的好消息。"],
+ ["節制","放慢腳步，重新找回生活的平衡。"],
+ ["世界","一段旅程即將完成，肯定自己的努力。"]
+];
+
+let selectedCards = [];
+
+function drawCard(index) {
+  if(selectedCards[index]) return;
+
+  const card = deck[Math.floor(Math.random()*deck.length)];
+  selectedCards[index] = card;
+
+  const buttons = document.querySelectorAll(".tarot");
+  buttons[index].textContent = card[0];
+  buttons[index].classList.add("revealed");
+
+  let html = "";
+
+  selectedCards.forEach((c,i) => {
+    if(c) {
+      html += `<h3>${["過去","現在","未來"][i]}：${c[0]}</h3>`;
+      html += `<p>${c[1]}</p>`;
+    }
+  });
+
+  const result = document.getElementById("tarotResult");
+  result.innerHTML = html;
+  result.classList.add("show");
+}
+
+function resetCards() {
+  selectedCards = [];
+
+  document.querySelectorAll(".tarot").forEach((b,i) => {
+    b.textContent = ["✧","☾","✦"][i];
+    b.classList.remove("revealed");
+  });
+
+  document.getElementById("tarotResult").classList.remove("show");
+}
+
+function saveCards() {
+  if(selectedCards.length !== 3 ||
+     selectedCards.some(c => !c)) {
+    alert("請先抽完三張牌！");
+    return;
+  }
+
+  document.getElementById("journalTitle").value =
+    "塔羅占卜紀錄";
+
+  document.getElementById("journalText").value =
+    selectedCards.map(c => c[0]+"："+c[1]).join("\n");
+
+  location.href = "#journal";
+}
+
+// 戀愛測驗
+const questions = [
+ {
+  title:"你們平常的聊天頻率？",
+  answers:["幾乎每天聊天","想到才聊天","通常我先開話題"]
+ },
+ {
+  title:"意見不一樣時，你們會？",
+  answers:["好好溝通","先冷靜一下","各自悶在心裡"]
+ },
+ {
+  title:"你期待的相處方式？",
+  answers:["常常分享生活","保有個人空間","有空好好陪伴"]
+ }
+];
+
+let questionIndex = 0;
+let quizAnswers = [];
+
+function showQuestion() {
+  document.getElementById("question").textContent =
+    questions[questionIndex].title;
+
+  document.getElementById("progress").textContent =
+    `第 ${questionIndex+1} 題，共 3 題`;
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  questions[questionIndex].answers.forEach((answer,i) => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+    btn.style.margin = "6px";
+
+    btn.onclick = () => {
+      quizAnswers[questionIndex] = i;
+      [...area.children].forEach(b => b.style.background="#806596");
+      btn.style.background="#b69bc8";
+      document.getElementById("next").disabled = false;
+    };
+
+    area.appendChild(btn);
+  });
+
+  document.getElementById("next").disabled = true;
+}
+
+function nextQuestion() {
+  if(quizAnswers[questionIndex] === undefined) return;
+
+  questionIndex++;
+
+  if(questionIndex < 3) {
+    showQuestion();
+  } else {
+    const score = quizAnswers.reduce((a,b)=>a+b,0);
+
+    const title = score <= 1 ? "自然靠近型 ♡" :
+                  score <= 4 ? "慢慢磨合型 ✧" :
+                  "需要更多理解型 ☾";
+
+    const result = document.getElementById("loveResult");
+    result.innerHTML = `<h3>${title}</h3>
+      <p>每段關係都有自己的節奏，記得溝通與尊重彼此的感受。</p>`;
+
+    result.classList.add("show");
+    document.getElementById("next").style.display="none";
+    document.getElementById("restart").style.display="inline-block";
+  }
+}
+
+function restartQuiz() {
+  questionIndex = 0;
+  quizAnswers = [];
+
+  document.getElementById("next").style.display="inline-block";
+  document.getElementById("restart").style.display="none";
+  document.getElementById("loveResult").classList.remove("show");
+
+  showQuestion();
+}
+
+showQuestion();
+
+// 是非占卜
+const yesNoAnswers = [
+ ["偏向是","目前值得嘗試，但記得照顧自己的步調。"],
+ ["先等等","給自己一點時間，等事情更清楚。"],
+ ["保持開放","也許還有第三種可能。"],
+ ["偏向否","先尊重自己的顧慮，不必勉強。"],
+ ["再問問自己","確認這是不是你真正想要的。"]
+];
+
+function yesNo() {
+  const answer = yesNoAnswers[
+    Math.floor(Math.random()*yesNoAnswers.length)
+  ];
+
+  const result = document.getElementById("yesNoResult");
+
+  result.innerHTML = `<h3>${answer[0]}</h3><p>${answer[1]}</p>`;
+  result.classList.add("show");
+}
+
+// 十二星座
+const signs = [
+ ["牡羊座","♈","勇敢跨出一步，也記得聽聽別人的想法。"],
+ ["金牛座","♉","穩穩完成手邊的小事，就是進步。"],
+ ["雙子座","♊","一段對話可能帶來新的靈感。"],
+ ["巨蟹座","♋","好好照顧自己的感受。"],
+ ["獅子座","♌","讓你的熱情自然發光。"],
+ ["處女座","♍","不用追求完美，完成就很好。"],
+ ["天秤座","♎","找回讓自己舒服的平衡。"],
+ ["天蠍座","♏","先觀察，不必急著揭曉答案。"],
+ ["射手座","♐","替生活安排一點新鮮感。"],
+ ["摩羯座","♑","努力之餘也要記得休息。"],
+ ["水瓶座","♒","把新想法記錄下來。"],
+ ["雙魚座","♓","溫柔對待自己，也保留自己的界線。"]
+];
+
+const zodiacGrid = document.getElementById("zodiacGrid");
+
+signs.forEach(sign => {
+  const btn = document.createElement("button");
+  btn.className = "zodiac";
+  btn.innerHTML = `${sign[1]}<br>${sign[0]}`;
+
+  btn.onclick = () => {
+    const result = document.getElementById("zodiacResult");
+    result.innerHTML =
+      `<h3>${sign[1]} ${sign[0]}</h3><p>${sign[2]}</p>`;
+    result.classList.add("show");
+  };
+
+  zodiacGrid.appendChild(btn);
+});
+
+// 占卜日記
+const KEY = "moonlight_journal";
+
+function getEntries() {
+  return JSON.parse(localStorage.getItem(KEY) || "[]");
+}
+
+function addJournal() {
+  const title = document.getElementById("journalTitle").value.trim();
+  const text = document.getElementById("journalText").value.trim();
+  const mood = document.getElementById("journalMood").value;
+
+  if(!title && !text) {
+    alert("請輸入日記內容！");
+    return;
+  }
+
+  const entries = getEntries();
+
+  entries.unshift({
+    id: Date.now(),
+    title: title || "我的占卜日記",
+    text,
+    mood,
+    date: new Date().toLocaleString("zh-TW")
+  });
+
+  localStorage.setItem(KEY,JSON.stringify(entries));
+
+  document.getElementById("journalTitle").value="";
+  document.getElementById("journalText").value="";
+
+  renderJournal();
+}
+
+function deleteJournal(id) {
+  const entries = getEntries().filter(e=>e.id!==id);
+  localStorage.setItem(KEY,JSON.stringify(entries));
+  renderJournal();
+}
+
+function renderJournal() {
+  const list = document.getElementById("journalList");
+  const entries = getEntries();
+
+  list.innerHTML = "";
+
+  if(entries.length === 0) {
+    list.innerHTML = "<p>還沒有日記紀錄 ♡</p>";
+    return;
+  }
+
+  entries.forEach(entry => {
+    const div = document.createElement("div");
+    div.className = "journal-entry";
+
+    const title = document.createElement("strong");
+    title.textContent = entry.title;
+
+    const meta = document.createElement("small");
+    meta.textContent = entry.date + " ・ " + entry.mood;
+
+    const content = document.createElement("p");
+    content.textContent = entry.text;
+
+    const del = document.createElement("button");
+    del.textContent = "刪除";
+    del.onclick = () => deleteJournal(entry.id);
+
+    div.append(title,meta,content,del);
+    list.appendChild(div);
+  });
+}
+
+renderJournal();
+</script>
+
+</body>
 </html>
+
