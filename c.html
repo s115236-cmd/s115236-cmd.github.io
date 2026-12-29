@@ -1,1 +1,61 @@
 
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吃貨裁決所｜今天吃什麼</title>
+<style>
+:root{--ink:#292b27;--muted:#77796f;--paper:#f7f5ef;--card:#fffefa;--line:#e9e5da;--olive:#65745b;--olive-dark:#46523f;--orange:#c77b50;--gold:#d8b66b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans TC",sans-serif;padding:28px 16px 50px}main{max-width:920px;margin:auto}.topline{border-bottom:1px solid var(--line);padding-bottom:14px;color:var(--olive-dark);font-weight:800;letter-spacing:.18em}.hero{text-align:center;padding:38px 8px 28px}.eyebrow{color:var(--orange);font-size:12px;letter-spacing:.2em;font-weight:800}h1{font-size:clamp(34px,7vw,58px);margin:10px 0} .hero p,.sub{color:var(--muted)}.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 26px #363a2a08}.step-head{display:flex;gap:12px;align-items:center;margin-bottom:16px}.num{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:50%;background:var(--olive);color:white;font-weight:bold}.dislikes .num{background:var(--orange)}h2{font-size:20px;margin:0}.sub{font-size:12px;margin:4px 0 0}.entry{display:flex;gap:9px;align-items:stretch}input{display:block;flex:1;min-width:0;width:100%;height:46px;border:1px solid #d9d6cb;border-radius:10px;background:#fff;color:#292b27;padding:0 14px;font:inherit;font-size:16px;outline:none;pointer-events:auto;user-select:text;-webkit-user-select:text}input:focus{border-color:var(--olive);box-shadow:0 0 0 3px #65745b22}button{border:0;border-radius:10px;padding:11px 15px;background:var(--olive);color:white;font:inherit;font-weight:700;cursor:pointer}button:hover{background:var(--olive-dark)}button:disabled{opacity:.45;cursor:not-allowed}.ghost{background:#f0f0e9;color:var(--olive-dark)}.ghost:hover{background:#e5e8dc}.chips,.food-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:#eef0e9;color:#485342;font-size:13px}.dislikes .chip{background:#f6ece6;color:#88563e}.chip button{padding:0 3px;background:transparent;color:inherit;font-size:18px}.examples{margin-top:20px;border-top:1px solid var(--line);padding-top:15px}.category{margin:12px 0}.category-name{font-size:12px;font-weight:bold;color:var(--olive-dark);margin-bottom:7px}.food{background:#fff;color:#55594e;border:1px solid var(--line);border-radius:20px;padding:7px 11px;font-size:12px}.food.added{background:#e8eee3;border-color:#bdcbb4}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.note{font-size:11px;color:#929287}.wheel-panel{background:#30372f;color:#fffaf0}.wheel-panel .num{background:var(--gold);color:#30372f}.wheel-wrap{display:grid;grid-template-columns:minmax(230px,350px) 1fr;gap:28px;align-items:center;margin-top:16px}.wheel-box{position:relative;max-width:350px;margin:auto;width:100%}canvas{display:block;width:100%;height:auto}.pointer{position:absolute;z-index:2;top:-5px;left:50%;transform:translateX(-50%);border-left:14px solid transparent;border-right:14px solid transparent;border-top:27px solid #f2d48c}.result{min-height:105px;display:grid;place-items:center;text-align:center;padding:20px;border:1px solid #596253;border-radius:13px;background:#394238;font-size:23px;font-weight:bold}.spin{width:100%;margin-top:12px;background:var(--gold);color:#30372f}.spin:hover{background:#e8c979}.wheel-note{text-align:center;color:#c1c4b8;font-size:12px}.footer{text-align:center;color:#96968b;font-size:11px;margin-top:24px}
+@media(max-width:650px){body{padding:18px 11px 35px}.step{padding:18px 14px}.entry{flex-wrap:wrap}.entry input{flex:1 1 100%}.entry button{width:100%}.wheel-wrap{grid-template-columns:1fr;gap:18px}.wheel-box{max-width:290px}}
+</style>
+</head>
+<body>
+<main>
+<div class="topline">吃貨裁決所</div>
+<header class="hero"><div class="eyebrow">美食爭議，正式開庭</div><h1>吃貨裁決所</h1><p>想吃的、不想吃的都提出來，最後由命運轉盤宣判！</p></header>
+<section class="step">
+ <div class="step-head"><span class="num">01</span><div><h2>大家想吃什麼</h2><p class="sub">先把今天想吃的美味收集起來。</p></div></div>
+ <div class="entry"><input id="wantInput" type="text" placeholder="輸入想吃的料理，例如：牛肉麵、壽司" maxlength="30"><button id="addWant" type="button">加入清單 ＋</button></div>
+ <div class="chips" id="wantList"></div>
+ <div class="examples"><b class="sub">不知道吃什麼？點選人氣餐點加入清單</b><div id="foodExamples"></div></div>
+</section>
+<section class="step dislikes">
+ <div class="step-head"><span class="num">02</span><div><h2>大家不想吃什麼</h2><p class="sub">輸入今天不考慮的餐點，抽選時會自動排除。</p></div></div>
+ <div class="entry"><input id="noInput" type="text" placeholder="輸入不想吃的料理，例如：火鍋" maxlength="30"><button id="addNo" class="ghost" type="button">加入排除 ＋</button></div>
+ <div class="chips" id="noList"></div>
+ <div class="actions"><button id="filterBtn" type="button">確認清單，排除不想吃的</button><button id="resetBtn" class="ghost" type="button">全部重設</button></div>
+ <p class="note">排除時會比對餐點名稱；想吃清單與不想吃清單名稱相同就會排除。</p>
+</section>
+<section class="step wheel-panel">
+ <div class="step-head"><span class="num">03</span><div><h2>交給命運轉盤</h2><p class="sub">不再糾結，讓今天的美味自己出線。</p></div></div>
+ <div class="wheel-wrap"><div class="wheel-box"><div class="pointer"></div><canvas id="wheel" width="600" height="600"></canvas></div><div><div class="result" id="result">等你加入幾道想吃的料理。</div><button class="spin" id="spinBtn" type="button" disabled>旋轉，決定今天吃什麼</button><p class="wheel-note" id="remaining">目前還沒有候選餐點。</p></div></div>
+</section><div class="footer">吃貨裁決所 · 每一餐都要有個好裁決</div>
+</main>
+<script>
+(() => {
+ const wants=[], dislikes=[], candidates=[];
+ const palette=['#e7b66b','#b7c5a5','#d98b6b','#a9bac5','#d8c3a2','#b6a4bd','#d7a7a0','#8fa28a','#e4ce83','#a7b9aa'];
+ let angle=0, spinning=false, filtered=false;
+ const el=id=>document.getElementById(id);
+ const menu=[['🍚 飯食類',['滷肉飯','雞肉飯','排骨飯','咖哩飯','蛋包飯','炒飯','丼飯']],['🍜 麵食類',['牛肉麵','陽春麵','乾拌麵','義大利麵','拉麵','烏龍麵','炒麵']],['🥟 小吃點心',['水餃','鍋貼','小籠包','鹽酥雞','蚵仔煎','蔥抓餅','雞排']],['🍲 鍋物湯品',['火鍋','麻辣鍋','石頭火鍋','酸菜白肉鍋','牛肉湯','關東煮']],['🍣 日韓料理',['壽司','生魚片','韓式拌飯','韓式炸雞','部隊鍋','親子丼']],['🍔 西式速食',['漢堡','披薩','炸雞','三明治','焗烤','牛排']],['🥗 清爽健康',['沙拉','健康餐盒','越南河粉','涼麵','烤魚']],['🧋 其他選擇',['早餐店','早午餐','便當','燒烤','自助餐','滷味']]];
+ function updateCandidates(){candidates.splice(0,candidates.length,...(filtered?wants.filter(x=>!dislikes.includes(x)):wants));}
+ function renderList(which){const arr=which==='want'?wants:dislikes,host=el(which==='want'?'wantList':'noList');host.replaceChildren();arr.forEach((value,index)=>{const chip=document.createElement('span');chip.className='chip';const label=document.createElement('span');label.textContent=value;const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','移除'+value);remove.addEventListener('click',()=>{arr.splice(index,1);updateCandidates();renderAll();});chip.append(label,remove);host.append(chip);});}
+ function renderAll(){renderList('want');renderList('no');syncExamples();drawWheel();}
+ function addFrom(inputId,arr){const field=el(inputId);const value=field.value.trim();if(!value){field.focus();return;}if(!arr.includes(value))arr.push(value);field.value='';filtered=false;updateCandidates();renderAll();field.focus();}
+ function syncExamples(){document.querySelectorAll('.food').forEach(button=>button.classList.toggle('added',wants.includes(button.dataset.food)));}
+ function buildExamples(){const host=el('foodExamples');menu.forEach(([category,foods])=>{const section=document.createElement('div');section.className='category';const title=document.createElement('div');title.className='category-name';title.textContent=category;const row=document.createElement('div');row.className='food-options';foods.forEach(food=>{const button=document.createElement('button');button.type='button';button.className='food';button.textContent=food;button.dataset.food=food;button.addEventListener('click',()=>{if(!wants.includes(food))wants.push(food);filtered=false;updateCandidates();renderAll();});row.append(button);});section.append(title,row);host.append(section);});}
+ function drawWheel(){const canvas=el('wheel'),ctx=canvas.getContext('2d'),n=candidates.length;ctx.clearRect(0,0,600,600);if(!n){ctx.beginPath();ctx.arc(300,300,280,0,Math.PI*2);ctx.fillStyle='#485246';ctx.fill();ctx.strokeStyle='#687362';ctx.lineWidth=4;ctx.stroke();ctx.fillStyle='#e1e1d5';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText('等待美味加入',300,310);el('spinBtn').disabled=true;el('remaining').textContent='目前還沒有候選餐點。';return;}const step=Math.PI*2/n;candidates.forEach((name,i)=>{const start=angle+i*step-Math.PI/2;ctx.beginPath();ctx.moveTo(300,300);ctx.arc(300,300,280,start,start+step);ctx.closePath();ctx.fillStyle=palette[i%palette.length];ctx.fill();ctx.strokeStyle='#30372f';ctx.lineWidth=3;ctx.stroke();ctx.save();ctx.translate(300,300);ctx.rotate(start+step/2);ctx.textAlign='right';ctx.fillStyle='#293027';ctx.font=`bold ${n>10?18:22}px sans-serif`;ctx.fillText(name.length>10?name.slice(0,9)+'…':name,255,8);ctx.restore();});ctx.beginPath();ctx.arc(300,300,38,0,Math.PI*2);ctx.fillStyle='#f6e6bd';ctx.fill();ctx.strokeStyle='#30372f';ctx.lineWidth=5;ctx.stroke();el('spinBtn').disabled=spinning;el('remaining').textContent=`目前有 ${n} 道料理在轉盤上。`;}
+ function filterList(){filtered=true;updateCandidates();drawWheel();el('result').textContent=candidates.length?'清單整理好了，準備抽出今天的美味。':'目前沒有剩下的選項，再加幾道料理吧！';}
+ function spin(){if(spinning||!candidates.length)return;spinning=true;el('spinBtn').disabled=true;el('result').textContent='正在為今天挑選一道美味…';const start=angle,extra=Math.PI*2*(5+Math.random()*4)+Math.random()*Math.PI*2,duration=4200,t0=performance.now();function frame(now){const p=Math.min(1,(now-t0)/duration),ease=1-Math.pow(1-p,4);angle=start+extra*ease;drawWheel();if(p<1){requestAnimationFrame(frame);}else{spinning=false;const step=Math.PI*2/candidates.length;const pointerAngle=((Math.PI*2-(angle%(Math.PI*2)))%(Math.PI*2));const index=Math.floor(pointerAngle/step)%candidates.length;el('result').textContent='今天就決定是：'+candidates[index]+'！';drawWheel();}}requestAnimationFrame(frame);}
+ el('addWant').addEventListener('click',()=>addFrom('wantInput',wants));el('addNo').addEventListener('click',()=>addFrom('noInput',dislikes));
+ el('wantInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addFrom('wantInput',wants);}});
+ el('noInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addFrom('noInput',dislikes);}});
+ el('filterBtn').addEventListener('click',filterList);el('spinBtn').addEventListener('click',spin);
+ el('resetBtn').addEventListener('click',()=>{wants.length=0;dislikes.length=0;candidates.length=0;filtered=false;angle=0;el('result').textContent='等你加入幾道想吃的料理。';renderAll();});
+ buildExamples();updateCandidates();renderAll();
+})();
+</script>
+</body>
+</html>
