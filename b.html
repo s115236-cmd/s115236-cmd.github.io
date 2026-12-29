@@ -1,28 +1,796 @@
+
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-  <title>吃貨裁決所</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吃貨裁決所｜今天吃什麼？</title>
+
+<style>
+:root {
+  --cream: #f5f1e8;
+  --paper: #fffdf8;
+  --ink: #29352b;
+  --muted: #788071;
+  --green: #526b4e;
+  --green2: #718766;
+  --orange: #d98255;
+  --line: #e6e0d4;
+  --shadow: 0 14px 40px rgba(45,55,42,.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: system-ui, "Noto Sans TC",
+    "Microsoft JhengHei", sans-serif;
+  min-height: 100vh;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  padding: 28px 20px 18px;
+  text-align: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
+  font-weight: 800;
+  letter-spacing: .12em;
+  font-size: 13px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--green);
+  color: white;
+  font-size: 18px;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 50px);
+  margin: 12px 0 5px;
+  letter-spacing: .06em;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+main {
+  width: min(1080px, calc(100% - 32px));
+  margin: 20px auto 60px;
+}
+
+.intro {
+  background: var(--green);
+  color: white;
+  border-radius: 24px;
+  padding: 23px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+
+.intro strong {
+  font-size: 19px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.intro span {
+  font-size: 13px;
+  color: #e1e8dc;
+}
+
+.intro .stamp {
+  font-size: 38px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.panel h2 {
+  font-size: 18px;
+  margin: 0 0 5px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.entry {
+  display: flex;
+  gap: 8px;
+}
+
+.entry input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+  padding: 12px 13px;
+  color: var(--ink);
+  outline: none;
+  min-height: 46px;
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.entry input:focus {
+  border-color: var(--green2);
+  box-shadow: 0 0 0 3px rgba(113,135,102,.15);
+}
+
+.add {
+  border: 0;
+  border-radius: 12px;
+  padding: 0 16px;
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.add:hover,
+.primary:hover {
+  background: #40563d;
+}
+
+.chips-title {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 17px 0 8px;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.example {
+  border: 1px solid var(--line);
+  background: #faf8f2;
+  color: #53604e;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.example:hover {
+  border-color: var(--green2);
+  background: #eef2e9;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+  min-height: 30px;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #edf1e9;
+  color: #40563d;
+  border-radius: 10px;
+  padding: 7px 9px 7px 11px;
+  font-size: 13px;
+}
+
+.item.avoid {
+  background: #f8eee8;
+  color: #92583c;
+}
+
+.remove {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.empty {
+  font-size: 12px;
+  color: #a19d92;
+  padding: 5px 0;
+}
+
+.action-area {
+  margin-top: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.action-area h2 {
+  margin: 0 0 5px;
+  font-size: 20px;
+}
+
+.action-area p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.wheel-wrap {
+  position: relative;
+  width: min(290px, 75vw);
+  aspect-ratio: 1;
+  margin: 12px auto 18px;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pointer {
+  position: absolute;
+  z-index: 2;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 27px solid var(--orange);
+}
+
+.wheel-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 5px solid #e7e1d5;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  pointer-events: none;
+}
+
+.primary {
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 13px;
+  padding: 13px 25px;
+  font-weight: 800;
+  min-width: 190px;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 16px;
+  margin-left: 7px;
+}
+
+.result {
+  margin: 17px auto 0;
+  max-width: 520px;
+  min-height: 52px;
+  border-radius: 14px;
+  background: #f5f1e8;
+  padding: 13px;
+  color: var(--green);
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.result small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+.footer {
+  text-align: center;
+  color: #989487;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+@media (max-width: 700px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .action-area {
+    padding: 20px 12px;
+  }
+}
+</style>
 </head>
+
 <body>
+
+<header>
+  <div class="brand">
+    <span class="brand-mark">⚖</span>
+    FOOD COURT · 美食裁決
+  </div>
+
   <h1>吃貨裁決所</h1>
-  <p>美食爭議，正式開庭！</p>
+  <p class="subtitle">
+    今天吃什麼？讓美食命運來宣判。
+  </p>
+</header>
 
-  <h2>大家想吃什麼</h2>
-  <input id="wantInput"
-         placeholder="輸入想吃的料理">
-  <button id="addWant">加入清單</button>
-  <div id="wantList"></div>
+<main>
 
-  <h2>大家不想吃什麼</h2>
-  <input id="noInput"
-         placeholder="輸入不想吃的料理">
-  <button id="addNo">加入排除</button>
-  <div id="noList"></div>
+<section class="intro">
+  <div>
+    <strong>美食爭議，正式開庭！</strong>
+    <span>
+      把大家想吃與不想吃的交給裁決所，
+      今天這餐不再吵。
+    </span>
+  </div>
+  <div class="stamp">🍜</div>
+</section>
 
-  <button id="spinBtn">決定今天吃什麼</button>
-  <div id="result"></div>
+<section class="columns">
+
+<!-- 想吃清單 -->
+<article class="panel">
+  <h2>🍱 大家想吃什麼</h2>
+  <p class="hint">
+    輸入餐點，或直接點選下面的美食加入清單。
+  </p>
+
+  <form class="entry" id="wantForm">
+    <input
+      id="wantInput"
+      type="text"
+      placeholder="例如：牛肉麵、壽司…"
+      autocomplete="off"
+    >
+    <button class="add" type="submit">＋ 加入</button>
+  </form>
+
+  <div class="chips-title">人氣美食，點一下就加入</div>
+  <div class="examples" id="foodExamples"></div>
+
+  <div class="items" id="wantList">
+    <span class="empty">目前還沒有想吃的餐點。</span>
+  </div>
+</article>
+
+<!-- 不想吃清單 -->
+<article class="panel">
+  <h2>🚫 大家不想吃什麼</h2>
+  <p class="hint">
+    把今天不想吃的餐點列出來，抽選時會自動排除。
+  </p>
+
+  <form class="entry" id="avoidForm">
+    <input
+      id="avoidInput"
+      type="text"
+      placeholder="例如：香菜、火鍋…"
+      autocomplete="off"
+    >
+    <button class="add" type="submit">＋ 排除</button>
+  </form>
+
+  <div class="chips-title">不想吃的項目</div>
+
+  <div class="items" id="avoidList">
+    <span class="empty">目前沒有排除項目。</span>
+  </div>
+</article>
+
+</section>
+
+<!-- 轉盤 -->
+<section class="action-area">
+  <h2>⚖️ 裁決轉盤</h2>
+  <p>
+    整理好清單後，按下按鈕，
+    讓命運決定今天的美食！
+  </p>
+
+  <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="600" height="600"></canvas>
+    <div class="wheel-center">🍴</div>
+  </div>
+
+  <button class="primary" id="spinButton" type="button">
+    開始裁決！
+  </button>
+
+  <button class="secondary" id="resetButton" type="button">
+    重新開始
+  </button>
+
+  <div class="result" id="result" aria-live="polite">
+    <small>本次裁決結果</small>
+    等待開庭中…
+  </div>
+</section>
+
+<div class="footer">
+  吃貨裁決所 © 今天的美食，由大家一起決定。
+</div>
+
+</main>
+
+<script>
+"use strict";
+
+const examples = [
+  "滷肉飯","牛肉麵","火鍋","水餃",
+  "炒飯","義大利麵","壽司","韓式炸雞",
+  "漢堡","鹽酥雞","咖哩飯","越南河粉",
+  "拉麵","披薩","便當","燒肉",
+  "雞排","鍋燒意麵","早餐店","健康餐盒"
+];
+
+const want = [];
+const avoid = [];
+
+const palette = [
+  "#718766","#d98255","#d8b66a",
+  "#8b9b83","#bd8066","#a8b5a0",
+  "#c59b73","#657d72"
+];
+
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+
+let angle = 0;
+let spinning = false;
+
+function clean(value) {
+  return value.trim().replace(/\s+/g, " ");
+}
+
+function addUnique(list, value) {
+  const v = clean(value);
+
+  if (!v) return false;
+
+  if (list.some(
+    x => x.toLowerCase() === v.toLowerCase()
+  )) {
+    return false;
+  }
+
+  list.push(v);
+  return true;
+}
+
+function eligible() {
+  return want.filter(food =>
+    !avoid.some(no =>
+      food.toLowerCase().includes(no.toLowerCase()) ||
+      no.toLowerCase().includes(food.toLowerCase())
+    )
+  );
+}
+
+function renderList(list, target, isAvoid) {
+  target.innerHTML = "";
+
+  if (!list.length) {
+    const empty = document.createElement("span");
+    empty.className = "empty";
+    empty.textContent = isAvoid
+      ? "目前沒有排除項目。"
+      : "目前還沒有想吃的餐點。";
+
+    target.appendChild(empty);
+    return;
+  }
+
+  list.forEach((value, index) => {
+    const chip = document.createElement("span");
+    chip.className = "item" + (isAvoid ? " avoid" : "");
+
+    const label = document.createElement("span");
+    label.textContent = value;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "移除 " + value);
+
+    remove.addEventListener("click", () => {
+      list.splice(index, 1);
+      update();
+    });
+
+    chip.append(label, remove);
+    target.appendChild(chip);
+  });
+}
+
+function update() {
+  renderList(want, document.getElementById("wantList"), false);
+  renderList(avoid, document.getElementById("avoidList"), true);
+  drawWheel(eligible());
+}
+
+function drawWheel(items) {
+  const cx = 300;
+  const cy = 300;
+  const r = 282;
+
+  ctx.clearRect(0, 0, 600, 600);
+
+  if (!items.length) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = "#e9e4d9";
+    ctx.fill();
+
+    ctx.fillStyle = "#8c8a80";
+    ctx.font = "bold 25px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("加入美食開始抽選", cx, cy + 8);
+    return;
+  }
+
+  const slice = Math.PI * 2 / items.length;
+
+  items.forEach((item, i) => {
+    const start = angle + i * slice - Math.PI / 2;
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, start + slice);
+    ctx.closePath();
+
+    ctx.fillStyle = palette[i % palette.length];
+    ctx.fill();
+
+    ctx.strokeStyle = "#fffdf8";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + slice / 2);
+
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 22px sans-serif";
+
+    let label = item;
+
+    while (
+      ctx.measureText(label).width > 205 &&
+      label.length > 4
+    ) {
+      label = label.slice(0, -1) + "…";
+    }
+
+    ctx.fillText(label, r - 24, 0);
+    ctx.restore();
+  });
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.strokeStyle = "#fffdf8";
+  ctx.lineWidth = 8;
+  ctx.stroke();
+}
+
+// 美食範例按鈕
+examples.forEach(food => {
+  const b = document.createElement("button");
+
+  b.type = "button";
+  b.className = "example";
+  b.textContent = "+ " + food;
+
+  b.addEventListener("click", () => {
+    if (addUnique(want, food)) {
+      update();
+    }
+  });
+
+  document.getElementById("foodExamples").appendChild(b);
+});
+
+// 新增想吃餐點
+document.getElementById("wantForm")
+.addEventListener("submit", e => {
+  e.preventDefault();
+
+  const input = document.getElementById("wantInput");
+
+  if (addUnique(want, input.value)) {
+    input.value = "";
+    update();
+  } else {
+    input.focus();
+  }
+});
+
+// 新增不想吃餐點
+document.getElementById("avoidForm")
+.addEventListener("submit", e => {
+  e.preventDefault();
+
+  const input = document.getElementById("avoidInput");
+
+  if (addUnique(avoid, input.value)) {
+    input.value = "";
+    update();
+  } else {
+    input.focus();
+  }
+});
+
+// 顯示抽選結果
+function showResult(value) {
+  const result = document.getElementById("result");
+
+  result.innerHTML = "";
+
+  const small = document.createElement("small");
+  small.textContent = "本次裁決結果";
+
+  const strong = document.createElement("span");
+  strong.textContent = "🎉 " + value;
+
+  result.append(small, strong);
+}
+
+// 開始轉盤
+document.getElementById("spinButton")
+.addEventListener("click", () => {
+  if (spinning) return;
+
+  const items = eligible();
+
+  if (!items.length) {
+    document.getElementById("result").textContent =
+      "目前沒有可抽選的餐點，請先新增想吃的項目！";
+    return;
+  }
+
+  if (items.length === 1) {
+    showResult(items[0]);
+    return;
+  }
+
+  spinning = true;
+
+  const button = document.getElementById("spinButton");
+  button.disabled = true;
+  button.textContent = "裁決中…";
+
+  const chosen = Math.floor(Math.random() * items.length);
+  const slice = 2 * Math.PI / items.length;
+
+  const targetAngle =
+    Math.PI * 2 * 6 +
+    (Math.PI * 2 - (chosen * slice + slice / 2)) -
+    Math.PI / 2;
+
+  const start = angle;
+  const end = angle + targetAngle;
+  const duration = 4200;
+  const startTime = performance.now();
+
+  function animate(now) {
+    const t = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 4);
+
+    angle = start + (end - start) * eased;
+
+    drawWheel(items);
+
+    if (t < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      angle = ((angle % (Math.PI * 2)) + Math.PI * 2)
+        % (Math.PI * 2);
+
+      drawWheel(items);
+      showResult(items[chosen]);
+
+      spinning = false;
+      button.disabled = false;
+      button.textContent = "再裁決一次！";
+    }
+  }
+
+  requestAnimationFrame(animate);
+});
+
+// 重新開始
+document.getElementById("resetButton")
+.addEventListener("click", () => {
+  if (spinning) return;
+
+  want.length = 0;
+  avoid.length = 0;
+  angle = 0;
+
+  update();
+
+  document.getElementById("result").innerHTML =
+    "<small>本次裁決結果</small>等待開庭中…";
+
+  document.getElementById("wantInput").value = "";
+  document.getElementById("avoidInput").value = "";
+
+  document.getElementById("spinButton").textContent =
+    "開始裁決！";
+});
+
+update();
+</script>
+
 </body>
 </html>
